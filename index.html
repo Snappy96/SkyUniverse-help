@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyUniverse Bot - Your Ultimate Discord Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5865F2;
+            --primary-dark: #4752C4;
+            --secondary: #57F287;
+            --accent: #FEE75C;
+            --danger: #ED4245;
+            --dark: #2C2F33;
+            --darker: #23272A;
+            --light: #FFFFFF;
+            --gray: #99AAB5;
+            --border-radius: 16px;
+            --shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient-glow: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1d21 0%, #23272A 50%, #2C2F33 100%);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: float 20s infinite linear;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -5s;
+            background: var(--gradient-glow);
+        }
+
+        .shape-3 {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            left: 80%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(50px, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(35, 39, 42, 0.85);
+            padding: 18px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            background: rgba(35, 39, 42, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 20px rgba(88, 101, 242, 0.5);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .logo:hover .logo-icon::before {
+            left: 100%;
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.7);
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-text::after {
+            width: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 10px 18px;
+            border-radius: var(--border-radius);
+            position: relative;
+            overflow: hidden;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        nav a:hover::before {
+            left: 0;
+        }
+
+        nav a:hover {
+            color: var(--darker);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--light) 0%, var(--accent) 50%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease-out, glow 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(87, 242, 135, 0.3);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(87, 242, 135, 0.3);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(87, 242, 135, 0.6), 0 0 40px rgba(87, 242, 135, 0.4);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--gradient);
+            color: var(--light);
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(88, 101, 242, 0.5);
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.6s both, pulse 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.8s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(88, 101, 242, 0.7);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 120px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            margin: 25px auto;
+            border-radius: 3px;
+            animation: widthGrow 2s ease-out;
+        }
+
+        @keyframes widthGrow {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(88, 101, 242, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 3.2rem;
+            margin-bottom: 30px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1;
+            position: relative;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .feature-card p {
+            margin-bottom: 25px;
+            z-index: 1;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        .feature-list {
+            list-style: none;
+            z-index: 1;
+            position: relative;
+        }
+
+        .feature-list li {
+            margin-bottom: 12px;
+            padding-left: 32px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .feature-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .feature-list li:hover::before {
+            transform: scale(1.3);
+            color: var(--accent);
+        }
+
+        /* Support Section */
+        .support {
+            padding: 120px 0;
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            margin: 100px 0;
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            animation: shine 8s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .support-card {
+            background: var(--darker);
+            border-radius: var(--border-radius);
+            padding: 50px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .support-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .support-card:hover::before {
+            opacity: 0.03;
+        }
+
+        .support-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .support-icon {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .support-card:hover .support-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .support-card h3 {
+            font-size: 2.1rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .support-card p {
+            margin-bottom: 35px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .support-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: var(--light);
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .support-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .support-button:hover::before {
+            left: 100%;
+        }
+
+        .support-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(88, 101, 242, 0.4);
+        }
+
+        .channel-id {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 14px 20px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            display: inline-block;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .channel-id:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(35, 39, 42, 0.95);
+            padding: 70px 0 40px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+        }
+
+        .footer-links a:hover {
+            color: var(--light);
+            transform: translateY(-3px);
+            background: var(--glass);
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-top: 25px;
+        }
+
+        /* Page Content */
+        .page-content {
+            min-height: 70vh;
+            padding: 140px 0 100px;
+        }
+
+        /* Animation for feature cards on scroll */
+        .feature-card {
+            opacity: 0;
+            transform: translateY(50px) rotate(5deg);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0) rotate(0);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: floatParticle 20s infinite linear;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Legal Pages Styles */
+        .legal-content {
+            background: var(--glass);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0.02;
+            z-index: 0;
+        }
+
+        .legal-section {
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .legal-section h2 {
+            color: var(--secondary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--glass-border);
+            font-size: 2.4rem;
+            position: relative;
+        }
+
+        .legal-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--gradient);
+        }
+
+        .legal-section h3 {
+            color: var(--primary);
+            margin: 35px 0 20px;
+            font-size: 1.6rem;
+        }
+
+        .legal-section h4 {
+            color: var(--light);
+            margin: 25px 0 15px;
+            font-size: 1.2rem;
+        }
+
+        .legal-section p {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .legal-section ul {
+            margin-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        .legal-section li {
+            margin-bottom: 15px;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .legal-section li::before {
+            content: '•';
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .policy-meta {
+            background: rgba(88, 101, 242, 0.15);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 50px;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            z-index: 1;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .policy-meta p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: rgba(87, 242, 135, 0.15);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-left: 5px solid var(--secondary);
+            position: relative;
+            z-index: 1;
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .toc-sidebar {
+            background: var(--darker);
+            padding: 35px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 140px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .toc-sidebar h3 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--glass-border);
+            font-size: 1.4rem;
+        }
+
+        .toc-sidebar ul {
+            list-style: none;
+        }
+
+        .toc-sidebar li {
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .toc-sidebar li:hover {
+            transform: translateX(5px);
+        }
+
+        .toc-sidebar a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 10px 0;
+            border-left: 3px solid transparent;
+            padding-left: 20px;
+        }
+
+        .toc-sidebar a:hover {
+            color: var(--light);
+            border-left-color: var(--primary);
+            padding-left: 25px;
+        }
+
+        .legal-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        /* Command boxes */
+        .command-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            border-left: 4px solid var(--accent);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .command-box:hover {
+            transform: translateX(10px);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .support-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .legal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .toc-sidebar {
+                position: static;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Fade In Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gradient);
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">SU</div>
+                    <div class="logo-text">SkyUniverse</div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Home</a></li>
+                        <li><a href="#" onclick="showPage('features')">Features</a></li>
+                        <li><a href="#" onclick="showPage('documentation')">Documentation</a></li>
+                        <li><a href="#" onclick="showPage('support')">Support</a></li>
+                        <li><a href="#" onclick="showPage('terms')">Terms</a></li>
+                        <li><a href="#" onclick="showPage('privacy')">Privacy</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>SkyUniverse Bot</h1>
+                    <p>Your Ultimate Discord Companion with Advanced Polls, Tickets, Moderation, and More!</p>
+                    <a href="#" class="cta-button" onclick="showPage('features')">
+                        <i class="fas fa-rocket"></i>
+                        Explore Features
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="features">
+                <h2 class="section-title">Why Choose SkyUniverse?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Advanced Poll System</h3>
+                        <p>Create beautiful, interactive polls with up to 6 options, customizable duration, and real-time statistics.</p>
+                        <ul class="feature-list">
+                            <li>Multiple/Single voting options</li>
+                            <li>Visual progress bars</li>
+                            <li>Auto/Manual closing</li>
+                            <li>JSON file saving</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3>Advanced Ticket System</h3>
+                        <p>Manage support requests efficiently with our dropdown menu ticket system.</p>
+                        <ul class="feature-list">
+                            <li>General Support tickets</li>
+                            <li>Bug Report tickets</li>
+                            <li>Staff Abuse Report tickets</li>
+                            <li>Automatic transcripts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Powerful Moderation</h3>
+                        <p>Keep your server safe with comprehensive moderation tools.</p>
+                        <ul class="feature-list">
+                            <li>Warn, Mute, Kick, Ban commands</li>
+                            <li>JSON warning storage</li>
+                            <li>Auto-saving system</li>
+                            <li>Moderation logging</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Page -->
+    <section id="features-page" class="page">
+        <div class="container">
+            <div class="page-content">
+                <h2 class="section-title">All Features</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-poll"></i>
+                        </div>
+                        <h3>🎭 Premium Poll System</h3>
+                        <p><strong>Commands:</strong> /poll - Create advanced polls with beautiful embeds</p>
+                        <ul class="feature-list">
+                            <li>Up to 6 options</li>
+                            <li>Customizable duration</li>
+                            <li>Multiple/Single voting</li>
+                            <li>Visual progress bar</li>
+                            <li>Live statistics</li>
+                            <li>Auto/Manual closing</li>
+                            <li>JSON file saving</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3>🎫 Advanced Ticket System</h3>
+                        <p><strong>Commands:</strong> !setup-tickets, !close-ticket</p>
+                        <p><strong>Ticket Types:</strong></p>
+                        <ul class="feature-list">
+                            <li>❓ General Support</li>
+                            <li>🐛 SkySMP Bugs Report</li>
+                            <li>🛡️ Admin/Staff Abuse Report</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h3>⚠️ Moderation System</h3>
+                        <p><strong>Slash Commands:</strong></p>
+                        <ul class="feature-list">
+                            <li>/warn - User warnings</li>
+                            <li>/mute - Temporary mute</li>
+                            <li>/kick - Remove user</li>
+                            <li>/ban - Permanent ban</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <h3>🔧 Text Commands</h3>
+                        <ul class="feature-list">
+                            <li>!reload - Reloads entire system</li>
+                            <li>!status - Advanced system dashboard</li>
+                            <li>!say - Bot repeats message</li>
+                            <li>!embed - Creates custom embeds</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <h3>🌤️ Welcome System</h3>
+                        <ul class="feature-list">
+                            <li>Premium DM message with welcome guide</li>
+                            <li>Short message in welcome channel</li>
+                            <li>5 structured steps for new members</li>
+                            <li>Interactive buttons</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3>🎮 Fun Features</h3>
+                        <ul class="feature-list">
+                            <li>Ship calculator</li>
+                            <li>Howgay user command</li>
+                            <li>Interactive games</li>
+                            <li>Social interactions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Page -->
+    <section id="documentation-page" class="page">
+        <div class="container">
+            <div class="page-content">
+                <h2 class="section-title">Documentation</h2>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>Getting Started</h3>
+                        <p>Learn how to add and configure SkyUniverse Bot on your Discord server.</p>
+                        <ul class="feature-list">
+                            <li>Invite the bot to your server</li>
+                            <li>Set up necessary permissions</li>
+                            <li>Configure default settings</li>
+                            <li>Test basic commands</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <h3>Configuration Guide</h3>
+                        <p>Detailed instructions for setting up each system.</p>
+                        <ul class="feature-list">
+                            <li>Poll system setup</li>
+                            <li>Ticket system configuration</li>
+                            <li>Moderation settings</li>
+                            <li>Welcome system customization</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <h3>Command Reference</h3>
+                        <p>Complete list of all commands and their usage.</p>
+                        <ul class="feature-list">
+                            <li>Slash commands</li>
+                            <li>Text commands (prefix !)</li>
+                            <li>Command parameters</li>
+                            <li>Permission requirements</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <h3>FAQ & Troubleshooting</h3>
+                        <p>Common issues and their solutions.</p>
+                        <ul class="feature-list">
+                            <li>Bot not responding</li>
+                            <li>Permission errors</li>
+                            <li>Feature not working</li>
+                            <li>Update information</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 50px;">
+                    <p>Full documentation is available on our Discord server.</p>
+                    <a href="https://discord.com/invite/E9GjXx3Vkm" class="cta-button" target="_blank">
+                        <i class="fab fa-discord"></i>
+                        Join Our Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Page -->
+    <section id="support-page" class="page">
+        <div class="container">
+            <div class="page-content">
+                <h2 class="section-title">Get Support</h2>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto 50px;">We're here to help you with any issues or questions about SkyUniverse Bot.</p>
+                
+                <div class="support-options">
+                    <div class="support-card">
+                        <div class="support-icon">
+                            <i class="fab fa-discord"></i>
+                        </div>
+                        <h3>Discord Support</h3>
+                        <p>Get real-time help from our support team and community on Discord.</p>
+                        <div class="channel-id">Support Server: https://discord.com/invite/E9GjXx3Vkm</div>
+                        <a href="https://discord.com/invite/E9GjXx3Vkm" class="support-button" target="_blank">
+                            <i class="fab fa-discord"></i>
+                            Join Our Discord
+                        </a>
+                    </div>
+                    
+                    <div class="support-card">
+                        <div class="support-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email Support</h3>
+                        <p>Send us an email and we'll get back to you as soon as possible.</p>
+                        <div class="channel-id">contactskycraft80@gmail.com</div>
+                        <a href="mailto:contactskycraft80@gmail.com" class="support-button">
+                            <i class="fas fa-envelope"></i>
+                            Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms of Service Page -->
+    <section id="terms-page" class="page">
+        <div class="container">
+            <div class="page-content">
+                <h2 class="section-title">Terms of Service</h2>
+                
+                <div class="legal-grid">
+                    <div class="legal-content">
+                        <div class="policy-meta">
+                            <p><strong>Last Updated:</strong> October 18, 2025</p>
+                            <p><strong>Effective Date:</strong> October 18, 2025</p>
+                            <p><strong>Version:</strong> 2.0</p>
+                        </div>
+                        
+                        <div class="legal-section" id="tos-acceptance">
+                            <h2>1. Acceptance of Terms</h2>
+                            <h3>1.1 Agreement</h3>
+                            <p>By inviting, accessing, or using SkyUniverse Bot (hereinafter "the Bot", "our Bot", "we", "us", or "our") on any Discord server, you (hereinafter "User", "Server Administrator", "you", or "your") acknowledge that you have read, understood, and agree to be bound by these Terms of Service (hereinafter "Terms"). If you are acting on behalf of an organization, you represent that you have the authority to bind that organization to these Terms.</p>
+                            
+                            <h3>1.2 Modifications</h3>
+                            <p>We reserve the right to modify these Terms at any time. Continued use of the Bot after changes constitutes acceptance of modified Terms. Major changes will be communicated through:</p>
+                            <ul>
+                                <li>Announcements in our official Discord server</li>
+                                <li>Notifications through the Bot's status system</li>
+                                <li>30-day advance notice for significant alterations</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-description">
+                            <h2>2. Bot Description and Capabilities</h2>
+                            <h3>2.1 Core Features</h3>
+                            <p>SkyUniverse Bot provides comprehensive Discord server management including:</p>
+                            
+                            <h4>🎫 Advanced Ticket System:</h4>
+                            <ul>
+                                <li>Multi-category ticket creation (General Support, Bug Reports, Admin Abuse Reports)</li>
+                                <li>Automated transcript generation and archival</li>
+                                <li>Staff claim/unclaim functionality</li>
+                                <li>Real-time ticket analytics</li>
+                            </ul>
+                            
+                            <h4>🛡️ Comprehensive Moderation Suite:</h4>
+                            <ul>
+                                <li>Multi-level warning system with persistent storage</li>
+                                <li>Temporary and permanent mute functionality</li>
+                                <li>Ban management with appeal tracking</li>
+                                <li>Automated moderation logging</li>
+                                <li>Customizable moderation settings</li>
+                            </ul>
+
+                            <h4>📊 Premium Polling System:</h4>
+                            <ul>
+                                <li>Multiple choice and single answer polls</li>
+                                <li>Real-time voting analytics</li>
+                                <li>Duration-based poll automation</li>
+                                <li>Vote tracking and result visualization</li>
+                                <li>Advanced poll configuration options</li>
+                            </ul>
+
+                            <h4>🎮 Entertainment & Social Features:</h4>
+                            <ul>
+                                <li>Interactive games (8ball, coinflip, dice rolls)</li>
+                                <li>Social interactions (hug, slap, compliment, roast)</li>
+                                <li>User analytics (compatibility, fun metrics)</li>
+                                <li>Meme integration and content delivery</li>
+                            </ul>
+
+                            <h4>👥 Staff Management:</h4>
+                            <ul>
+                                <li>Application system with customizable forms</li>
+                                <li>Role-based permission management</li>
+                                <li>Staff performance tracking</li>
+                                <li>Automated welcome systems</li>
+                            </ul>
+
+                            <h3>2.2 Technical Infrastructure</h3>
+                            <ul>
+                                <li>Built on Discord.js v14</li>
+                                <li>MongoDB/JSON-based data persistence</li>
+                                <li>Real-time data synchronization</li>
+                                <li>Automated backup systems</li>
+                                <li>Multi-server support architecture</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-responsibilities">
+                            <h2>3. User Responsibilities and Account Requirements</h2>
+                            <h3>3.1 Eligibility</h3>
+                            <p>To use the Bot, you must:</p>
+                            <ul>
+                                <li>Be at least 13 years old (Discord's minimum age requirement)</li>
+                                <li>Have necessary permissions in your Discord server</li>
+                                <li>Comply with Discord's Terms of Service</li>
+                                <li>Not be prohibited from using our services under applicable laws</li>
+                            </ul>
+                            
+                            <h3>3.2 Server Administrator Responsibilities</h3>
+                            <p>As a server administrator, you agree to:</p>
+                            
+                            <h4>Proper Configuration:</h4>
+                            <ul>
+                                <li>Correctly set up staff roles and permissions</li>
+                                <li>Configure moderation channels appropriately</li>
+                                <li>Set up ticket categories according to your needs</li>
+                                <li>Regularly review and update Bot settings</li>
+                            </ul>
+                            
+                            <h4>Community Management:</h4>
+                            <ul>
+                                <li>Monitor staff use of moderation tools</li>
+                                <li>Ensure fair application of Bot features</li>
+                                <li>Address user complaints about Bot usage</li>
+                                <li>Maintain a positive community environment</li>
+                            </ul>
+
+                            <h4>Security:</h4>
+                            <ul>
+                                <li>Protect your server's invite links</li>
+                                <li>Regularly audit staff permissions</li>
+                                <li>Secure sensitive Bot-generated data</li>
+                                <li>Implement proper access controls</li>
+                            </ul>
+
+                            <h3>3.3 End User Responsibilities</h3>
+                            <p>All users of the Bot must:</p>
+                            <ul>
+                                <li>Use features as intended</li>
+                                <li>Respect other users' privacy</li>
+                                <li>Not attempt to disrupt Bot operations</li>
+                                <li>Report bugs and issues through proper channels</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-data">
+                            <h2>4. Data Handling, Privacy, and Security</h2>
+                            <h3>4.1 Data Collection Scope</h3>
+                            <p>The Bot collects and processes:</p>
+                            
+                            <h4>Essential Operational Data:</h4>
+                            <ul>
+                                <li>Server IDs, channel IDs, user IDs</li>
+                                <li>Command usage statistics and timestamps</li>
+                                <li>Configuration settings and preferences</li>
+                                <li>Temporary cache for command execution</li>
+                            </ul>
+                            
+                            <h4>Moderation Data:</h4>
+                            <ul>
+                                <li>Warning records with timestamps and reasons</li>
+                                <li>Mute records with durations and staff notes</li>
+                                <li>Ban history and appeal information</li>
+                                <li>Moderation action audit logs</li>
+                            </ul>
+
+                            <h4>Ticket System Data:</h4>
+                            <ul>
+                                <li>Complete ticket conversations and transcripts</li>
+                                <li>User and staff interactions within tickets</li>
+                                <li>Attachment metadata and file information</li>
+                                <li>Ticket duration and resolution data</li>
+                            </ul>
+
+                            <h4>Polling System Data:</h4>
+                            <ul>
+                                <li>Poll questions and configuration options</li>
+                                <li>Individual votes and voter identifiers</li>
+                                <li>Poll results and analytics data</li>
+                                <li>Duration and participation metrics</li>
+                            </ul>
+
+                            <h3>4.2 Data Storage and Retention</h3>
+                            <h4>Storage Duration:</h4>
+                            <ul>
+                                <li><strong>Active Moderation Records:</strong> Retained indefinitely until manually cleared</li>
+                                <li><strong>Ticket Transcripts:</strong> Permanent archival for legal and administrative purposes</li>
+                                <li><strong>Poll Data:</strong> Retained until poll completion + 30 days for analytics</li>
+                                <li><strong>Temporary Cache:</strong> Automatically cleared every 24 hours</li>
+                                <li><strong>User Settings:</strong> Retained until user/server removal request</li>
+                            </ul>
+
+                            <h4>Storage Security:</h4>
+                            <ul>
+                                <li>Encrypted database connections</li>
+                                <li>Regular security audits</li>
+                                <li>Access logging and monitoring</li>
+                                <li>Backup and disaster recovery procedures</li>
+                            </ul>
+
+                            <h3>4.3 Data Access and Control</h3>
+                            <h4>User Rights:</h4>
+                            <ul>
+                                <li><strong>Access:</strong> Users may request their data through proper channels</li>
+                                <li><strong>Correction:</strong> Incorrect data can be corrected by server staff</li>
+                                <li><strong>Deletion:</strong> Data deletion requests will be processed within 30 days</li>
+                                <li><strong>Portability:</strong> Data export available in standardized formats</li>
+                            </ul>
+
+                            <h4>Administrator Access:</h4>
+                            <ul>
+                                <li>Full access to their server's data</li>
+                                <li>Ability to modify and delete server-specific information</li>
+                                <li>Analytics and reporting capabilities</li>
+                                <li>Bulk data management tools</li>
+                            </ul>
+
+                            <h3>4.4 Third-Party Data Sharing</h3>
+                            <p>We do not sell or rent user data. Limited data sharing occurs with:</p>
+                            <ul>
+                                <li><strong>Discord Inc.:</strong> Necessary for Bot operation</li>
+                                <li><strong>Hosting Providers:</strong> For infrastructure requirements</li>
+                                <li><strong>Legal Authorities:</strong> When required by law</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-moderation">
+                            <h2>5. Moderation and Administrative Features</h2>
+                            <h3>5.1 Permission Structure</h3>
+                            <h4>Hierarchical Access Levels:</h4>
+                            <ul>
+                                <li><strong>Owner:</strong> Full system control and configuration</li>
+                                <li><strong>Administrator:</strong> Server-wide management permissions</li>
+                                <li><strong>Staff Roles:</strong> Tiered access based on role configuration</li>
+                                <li><strong>Moderator:</strong> Basic moderation tool access</li>
+                                <li><strong>User:</strong> Standard feature access</li>
+                            </ul>
+
+                            <h3>5.2 Command Restrictions</h3>
+                            <h4>Owner-Only Commands:</h4>
+                            <div class="command-box">!reload - Complete system reload and cache clearance</div>
+                            <div class="command-box">!status - Advanced system analytics and performance data</div>
+                            <div class="command-box">!setup-tickets - Initial ticket system configuration</div>
+
+                            <h4>Administrator Commands:</h4>
+                            <div class="command-box">/setup-moderation - Moderation system configuration</div>
+                            <div class="command-box">/ban - User banning with reason tracking</div>
+                            <div class="command-box">/clear - Bulk message management</div>
+
+                            <h4>Staff Commands:</h4>
+                            <div class="command-box">/warn - User warning system</div>
+                            <div class="command-box">/mute - Temporary user restrictions</div>
+                            <div class="command-box">/ticket management - Ticket oversight</div>
+
+                            <h3>5.3 Enforcement Guidelines</h3>
+                            <p>Server administrators must ensure:</p>
+                            <ul>
+                                <li>Proportional use of moderation tools</li>
+                                <li>Documentation of enforcement actions</li>
+                                <li>Fair treatment of all users</li>
+                                <li>Compliance with server-specific rules</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-intellectual">
+                            <h2>6. Intellectual Property Rights</h2>
+                            <h3>6.1 Bot Intellectual Property</h3>
+                            <p>We retain all rights to:</p>
+                            <ul>
+                                <li>Source code and programming logic</li>
+                                <li>Unique features and functionality</li>
+                                <li>Branding and visual elements</li>
+                                <li>Documentation and support materials</li>
+                            </ul>
+
+                            <h3>6.2 User-Generated Content</h3>
+                            <p>Users retain rights to their content but grant us:</p>
+                            <ul>
+                                <li>License to process and display content through Bot features</li>
+                                <li>Permission to store content for operational purposes</li>
+                                <li>Right to use anonymized data for improvement purposes</li>
+                            </ul>
+
+                            <h3>6.3 Restrictions</h3>
+                            <p>Users may not:</p>
+                            <ul>
+                                <li>Reverse engineer or decompile the Bot</li>
+                                <li>Create derivative works based on our code</li>
+                                <li>Use our branding without permission</li>
+                                <li>Claim ownership of Bot features</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-service">
+                            <h2>7. Service Level Agreements and Availability</h2>
+                            <h3>7.1 Uptime Commitment</h3>
+                            <p>We target 99.5% monthly uptime, excluding:</p>
+                            <ul>
+                                <li>Scheduled maintenance (with 48-hour notice)</li>
+                                <li>Emergency security patches</li>
+                                <li>Discord API outages</li>
+                                <li>Force majeure events</li>
+                            </ul>
+
+                            <h3>7.2 Support Services</h3>
+                            <h4>Response Times:</h4>
+                            <ul>
+                                <li><strong>Critical Issues</strong> (Bot offline): 2-4 hours</li>
+                                <li><strong>High Priority</strong> (Feature broken): 12-24 hours</li>
+                                <li><strong>Normal Requests</strong> (Feature requests): 2-3 business days</li>
+                                <li><strong>General Questions</strong>: 5-7 business days</li>
+                            </ul>
+
+                            <h4>Support Channels:</h4>
+                            <ul>
+                                <li>Ticket system within the Bot</li>
+                                <li>Official Discord server</li>
+                                <li>Documentation and knowledge base</li>
+                                <li>Email support for sensitive matters</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-liability">
+                            <h2>8. Limitations of Liability and Warranties</h2>
+                            <h3>8.1 No Warranty</h3>
+                            <p>THE BOT IS PROVIDED "AS IS" WITHOUT WARRANTIES OF:</p>
+                            <ul>
+                                <li>MERCHANTABILITY</li>
+                                <li>Fitness for particular purpose</li>
+                                <li>Non-infringement</li>
+                                <li>Continuous operation</li>
+                                <li>Error-free performance</li>
+                            </ul>
+
+                            <h3>8.2 Liability Cap</h3>
+                            <p>Our total liability is limited to:</p>
+                            <ul>
+                                <li>The amount paid for services in the past 6 months, or</li>
+                                <li>$50 USD, whichever is greater</li>
+                            </ul>
+
+                            <h3>8.3 Excluded Damages</h3>
+                            <p>We are not liable for:</p>
+                            <ul>
+                                <li>Indirect, incidental, or consequential damages</li>
+                                <li>Loss of data or content</li>
+                                <li>Business interruption costs</li>
+                                <li>User misconduct or third-party actions</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-termination">
+                            <h2>9. Termination and Suspension</h2>
+                            <h3>9.1 User Termination</h3>
+                            <p>You may terminate by:</p>
+                            <ul>
+                                <li>Removing the Bot from your server</li>
+                                <li>Ceasing all use of Bot features</li>
+                                <li>Submitting a deletion request</li>
+                            </ul>
+
+                            <h3>9.2 Our Termination Rights</h3>
+                            <p>We may suspend or terminate access for:</p>
+                            <ul>
+                                <li>Terms of Service violations</li>
+                                <li>Abuse or malicious use of the Bot</li>
+                                <li>Legal or regulatory requirements</li>
+                                <li>Non-payment (for premium features)</li>
+                                <li>Extended inactivity</li>
+                            </ul>
+
+                            <h3>9.3 Post-Termination</h3>
+                            <p>Upon termination:</p>
+                            <ul>
+                                <li>Data deletion requests will be processed</li>
+                                <li>Backups will be retained for legal requirements</li>
+                                <li>Access to historical data may be limited</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-payment">
+                            <h2>10. Payment and Premium Features</h2>
+                            <h3>10.1 Current Pricing</h3>
+                            <p><em>Note: Currently SkyUniverse Bot operates as a free service. Future premium features will have separate terms.</em></p>
+
+                            <h3>10.2 Refund Policy</h3>
+                            <ul>
+                                <li>Service-based refunds evaluated case-by-case</li>
+                                <li>No refunds for misuse or Terms violations</li>
+                                <li>Prorated refunds for extended outages</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-dispute">
+                            <h2>11. Dispute Resolution and Governing Law</h2>
+                            <h3>11.1 Governing Law</h3>
+                            <p>These Terms are governed by the laws of Romania, without regard to conflict of law principles.</p>
+
+                            <h3>11.2 Dispute Process</h3>
+                            <ol>
+                                <li>Informal negotiation (30 days)</li>
+                                <li>Mediation (if required)</li>
+                                <li>Legal proceedings in Romania</li>
+                            </ol>
+
+                            <h3>11.3 Class Action Waiver</h3>
+                            <p>Claims must be brought individually, not as class actions.</p>
+                        </div>
+
+                        <div class="legal-section" id="tos-additional">
+                            <h2>12. Additional Bot-Specific Policies</h2>
+                            <h3>12.1 Rate Limiting</h3>
+                            <p>To ensure fair usage:</p>
+                            <ul>
+                                <li>Command cooldowns: 2-5 seconds depending on complexity</li>
+                                <li>Ticket creation: 3 per user per hour</li>
+                                <li>Poll creation: 5 per server per day</li>
+                                <li>Moderation actions: No artificial limits</li>
+                            </ul>
+
+                            <h3>12.2 Data Export Rights</h3>
+                            <p>Users may request:</p>
+                            <ul>
+                                <li>Complete moderation history for their server</li>
+                                <li>Individual user data reports</li>
+                                <li>Ticket transcript archives</li>
+                                <li>Poll results and analytics</li>
+                            </ul>
+
+                            <h3>12.3 Emergency Access</h3>
+                            <p>We reserve the right to:</p>
+                            <ul>
+                                <li>Access servers for security emergency response</li>
+                                <li>Temporarily disable features during incidents</li>
+                                <li>Implement immediate security patches</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="tos-contact">
+                            <h2>13. Contact Information and Support</h2>
+                            <h3>Primary Support:</h3>
+                            <ul>
+                                <li>Discord: Use /ticket command in our official server</li>
+                                <li>Email: contactskycraft80@gmail.com</li>
+                                <li>Documentation: Available on our Discord server</li>
+                            </ul>
+
+                            <h3>Legal Inquiries:</h3>
+                            <ul>
+                                <li>Email: contactskycraft80@gmail.com</li>
+                                <li>Response Time: 5-7 business days</li>
+                            </ul>
+
+                            <h3>Security Reports:</h3>
+                            <ul>
+                                <li>Priority handling for vulnerability reports</li>
+                                <li>Confidential disclosure process</li>
+                                <li>Recognition for valid security findings</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <p><strong>BY USING SKYUNIVERSE BOT, YOU ACKNOWLEDGE THAT YOU HAVE READ THESE TERMS OF SERVICE, UNDERSTAND THEM, AND AGREE TO BE BOUND BY THEM. IF YOU DO NOT AGREE TO THESE TERMS, YOU MUST IMMEDIATELY DISCONTINUE USING THE BOT AND REMOVE IT FROM YOUR SERVERS.</strong></p>
+                            <p><strong>SkyUniverse Bot Development Team</strong><br>
+                            Effective: October 18, 2025</p>
+                            <p><em>These Terms of Service were last updated on October 18, 2025 and supersede all previous versions.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="toc-sidebar">
+                        <h3>Table of Contents</h3>
+                        <ul>
+                            <li><a href="#tos-acceptance">1. Acceptance of Terms</a></li>
+                            <li><a href="#tos-description">2. Bot Description</a></li>
+                            <li><a href="#tos-responsibilities">3. User Responsibilities</a></li>
+                            <li><a href="#tos-data">4. Data Handling</a></li>
+                            <li><a href="#tos-moderation">5. Moderation Features</a></li>
+                            <li><a href="#tos-intellectual">6. Intellectual Property</a></li>
+                            <li><a href="#tos-service">7. Service Level</a></li>
+                            <li><a href="#tos-liability">8. Liability</a></li>
+                            <li><a href="#tos-termination">9. Termination</a></li>
+                            <li><a href="#tos-payment">10. Payment</a></li>
+                            <li><a href="#tos-dispute">11. Dispute Resolution</a></li>
+                            <li><a href="#tos-additional">12. Additional Policies</a></li>
+                            <li><a href="#tos-contact">13. Contact Information</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy Policy Page -->
+    <section id="privacy-page" class="page">
+        <div class="container">
+            <div class="page-content">
+                <h2 class="section-title">Privacy Policy</h2>
+                
+                <div class="legal-grid">
+                    <div class="legal-content">
+                        <div class="policy-meta">
+                            <p><strong>Last Updated:</strong> October 18, 2025</p>
+                            <p><strong>Effective Date:</strong> October 18, 2025</p>
+                            <p><strong>Version:</strong> 1.0</p>
+                        </div>
+                        
+                        <div class="legal-section" id="privacy-introduction">
+                            <h2>1. Introduction</h2>
+                            <p>SkyUniverse Bot ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Discord bot. Please read this Privacy Policy carefully.</p>
+                        </div>
+
+                        <div class="legal-section" id="privacy-collection">
+                            <h2>2. Information We Collect</h2>
+                            <h3>2.1 Directly Collected Information</h3>
+                            
+                            <h4>Server Data:</h4>
+                            <ul>
+                                <li>Server ID and basic server information</li>
+                                <li>Channel IDs and configuration settings</li>
+                                <li>Role IDs and permission structures</li>
+                                <li>Server preferences and bot settings</li>
+                            </ul>
+                            
+                            <h4>User Data:</h4>
+                            <ul>
+                                <li>User IDs and Discord tags</li>
+                                <li>Command usage history and timestamps</li>
+                                <li>Interaction data with bot features</li>
+                                <li>Preference settings and custom configurations</li>
+                            </ul>
+                            
+                            <h4>Moderation Data:</h4>
+                            <ul>
+                                <li>Warning records with reasons and timestamps</li>
+                                <li>Mute and ban records with durations</li>
+                                <li>Moderation action logs</li>
+                                <li>Staff activity and enforcement data</li>
+                            </ul>
+                            
+                            <h3>2.2 Automatically Collected Information</h3>
+                            
+                            <h4>Operational Data:</h4>
+                            <ul>
+                                <li>Command execution logs</li>
+                                <li>Error reports and crash analytics</li>
+                                <li>Performance metrics and response times</li>
+                                <li>Usage patterns and feature popularity</li>
+                            </ul>
+                            
+                            <h4>Ticket System Data:</h4>
+                            <ul>
+                                <li>Complete conversation transcripts</li>
+                                <li>User and staff messages within tickets</li>
+                                <li>File attachments and metadata</li>
+                                <li>Ticket creation and resolution timestamps</li>
+                            </ul>
+
+                            <h4>Poll System Data:</h4>
+                            <ul>
+                                <li>Poll questions and configuration options</li>
+                                <li>Individual votes and voter identifiers</li>
+                                <li>Poll results and participation metrics</li>
+                                <li>Duration and engagement analytics</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-use">
+                            <h2>3. How We Use Your Information</h2>
+                            <h3>3.1 Service Provision</h3>
+                            <ul>
+                                <li>Execute commands and provide bot functionality</li>
+                                <li>Maintain moderation systems and records</li>
+                                <li>Manage ticket systems and transcripts</li>
+                                <li>Operate polling and voting features</li>
+                                <li>Provide entertainment and utility commands</li>
+                            </ul>
+                            
+                            <h3>3.2 Service Improvement</h3>
+                            <ul>
+                                <li>Analyze usage patterns for optimization</li>
+                                <li>Identify and fix bugs and errors</li>
+                                <li>Develop new features and improvements</li>
+                                <li>Enhance user experience and performance</li>
+                            </ul>
+                            
+                            <h3>3.3 Legal Compliance</h3>
+                            <ul>
+                                <li>Maintain records for legal requirements</li>
+                                <li>Enforce our Terms of Service</li>
+                                <li>Respond to legal requests and proceedings</li>
+                                <li>Protect our rights and property</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-storage">
+                            <h2>4. Data Storage and Retention</h2>
+                            <h3>4.1 Storage Locations</h3>
+                            <ul>
+                                <li>Secure cloud servers with encryption</li>
+                                <li>Protected database systems</li>
+                                <li>Regular backup procedures</li>
+                                <li>Geographic compliance with data protection laws</li>
+                            </ul>
+                            
+                            <h3>4.2 Retention Periods</h3>
+                            
+                            <h4>Permanent Retention:</h4>
+                            <ul>
+                                <li>Server configuration settings</li>
+                                <li>Ticket transcripts for legal records</li>
+                                <li>Moderation action audit logs</li>
+                            </ul>
+                            
+                            <h4>Temporary Retention:</h4>
+                            <ul>
+                                <li>Cache data: 24 hours maximum</li>
+                                <li>Temporary files: Until command completion</li>
+                                <li>Error logs: 30 days for debugging</li>
+                            </ul>
+                            
+                            <h4>User-Controlled Retention:</h4>
+                            <ul>
+                                <li>Poll data: Until deletion by server staff</li>
+                                <li>Warning records: Configurable by server administrators</li>
+                                <li>User preferences: Until user removal or server leave</li>
+                            </ul>
+                            
+                            <h3>4.3 Data Security</h3>
+                            <ul>
+                                <li>Encryption of sensitive data in transit and at rest</li>
+                                <li>Regular security audits and updates</li>
+                                <li>Access controls and authentication protocols</li>
+                                <li>Monitoring for unauthorized access attempts</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-sharing">
+                            <h2>5. Data Sharing and Disclosure</h2>
+                            <h3>5.1 We Do Not Sell Your Data</h3>
+                            <p>SkyUniverse Bot does not sell, trade, or rent your personal information to third parties.</p>
+                            
+                            <h3>5.2 Limited Sharing Circumstances</h3>
+                            
+                            <h4>Service Providers:</h4>
+                            <ul>
+                                <li>Hosting providers for bot infrastructure</li>
+                                <li>Database services for data storage</li>
+                                <li>Analytics services for performance monitoring</li>
+                            </ul>
+                            
+                            <h4>Legal Requirements:</h4>
+                            <ul>
+                                <li>When required by law or legal process</li>
+                                <li>To protect our rights and safety</li>
+                                <li>During business transfers or mergers</li>
+                                <li>To prevent illegal activities</li>
+                            </ul>
+                            
+                            <h4>Discord Platform:</h4>
+                            <ul>
+                                <li>Necessary data for bot operation through Discord API</li>
+                                <li>Compliance with Discord's Developer Terms</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-rights">
+                            <h2>6. User Rights and Controls</h2>
+                            <h3>6.1 Access and Correction</h3>
+                            <ul>
+                                <li>View your data through bot commands where available</li>
+                                <li>Request correction of inaccurate data</li>
+                                <li>Access moderation records through server staff</li>
+                            </ul>
+                            
+                            <h3>6.2 Data Deletion</h3>
+                            <ul>
+                                <li>Individual users may request data deletion via ticket system</li>
+                                <li>Server administrators can delete server-specific data</li>
+                                <li>Complete bot removal triggers data deletion procedures</li>
+                            </ul>
+                            
+                            <h3>6.3 Export Rights</h3>
+                            <ul>
+                                <li>Request data export in standardized formats</li>
+                                <li>Receive moderation history reports</li>
+                                <li>Export ticket transcripts and poll results</li>
+                            </ul>
+                            
+                            <h3>6.4 Opt-Out Options</h3>
+                            <ul>
+                                <li>Stop using the bot to cease data collection</li>
+                                <li>Remove the bot from your server</li>
+                                <li>Configure specific data collection settings</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-admin">
+                            <h2>7. Server Administrator Responsibilities</h2>
+                            <h3>7.1 Data Management</h3>
+                            <ul>
+                                <li>Properly configure bot permissions and data handling</li>
+                                <li>Inform server members about bot data collection</li>
+                                <li>Respond to user data requests within the server</li>
+                                <li>Maintain appropriate data retention policies</li>
+                            </ul>
+                            
+                            <h3>7.2 Legal Compliance</h3>
+                            <ul>
+                                <li>Ensure compliance with local privacy laws</li>
+                                <li>Obtain necessary consents from server members</li>
+                                <li>Handle data breach notifications appropriately</li>
+                                <li>Maintain transparency about bot operations</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-children">
+                            <h2>8. Children's Privacy</h2>
+                            <p>SkyUniverse Bot complies with Discord's age requirements:</p>
+                            <ul>
+                                <li>No intentional collection from users under 13</li>
+                                <li>Compliance with COPPA and similar regulations</li>
+                                <li>Immediate deletion of discovered underage user data</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-international">
+                            <h2>9. International Data Transfers</h2>
+                            <ul>
+                                <li>Data may be processed outside your country of residence</li>
+                                <li>We ensure adequate protection through standard contractual clauses</li>
+                                <li>Compliance with GDPR for EU users</li>
+                                <li>Adherence to applicable international data protection laws</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-cookies">
+                            <h2>10. Cookies and Tracking</h2>
+                            <p>SkyUniverse Bot does not use:</p>
+                            <ul>
+                                <li>Traditional web cookies</li>
+                                <li>Third-party tracking technologies</li>
+                                <li>Behavioral advertising systems</li>
+                                <li>Cross-site tracking mechanisms</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-breach">
+                            <h2>11. Data Breach Procedures</h2>
+                            <h3>11.1 Our Commitment</h3>
+                            <ul>
+                                <li>Immediate investigation of suspected breaches</li>
+                                <li>Prompt notification to affected parties</li>
+                                <li>Cooperation with authorities when required</li>
+                                <li>Implementation of corrective measures</li>
+                            </ul>
+                            
+                            <h3>11.2 Notification Timeline</h3>
+                            <ul>
+                                <li>Within 72 hours of breach discovery</li>
+                                <li>Through Discord channels and direct messages</li>
+                                <li>With clear explanation of impacted data</li>
+                                <li>Including recommended user actions</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-changes">
+                            <h2>12. Changes to This Privacy Policy</h2>
+                            <h3>12.1 Update Procedure</h3>
+                            <ul>
+                                <li>30-day notice for significant changes</li>
+                                <li>Notification through bot status and announcements</li>
+                                <li>Clear documentation of changes</li>
+                                <li>Continued use constitutes acceptance</li>
+                            </ul>
+                            
+                            <h3>12.2 Version History</h3>
+                            <ul>
+                                <li>Current version: 1.0 (October 18, 2025)</li>
+                                <li>Previous versions archived and available on request</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-contact">
+                            <h2>13. Contact Information</h2>
+                            <h3>13.1 Privacy Inquiries</h3>
+                            <ul>
+                                <li>Primary: Use /ticket command in our official Discord server</li>
+                                <li>Email: contactskycraft80@gmail.com</li>
+                                <li>Response time: 5-7 business days</li>
+                            </ul>
+                            
+                            <h3>13.2 Data Protection Officer</h3>
+                            <ul>
+                                <li>Contact: contactskycraft80@gmail.com</li>
+                                <li>Specialized handling for sensitive privacy matters</li>
+                            </ul>
+                            
+                            <h3>13.3 Legal Requests</h3>
+                            <ul>
+                                <li>Formal requests require verification</li>
+                                <li>Law enforcement guidelines followed</li>
+                                <li>Legal contact: contactskycraft80@gmail.com</li>
+                            </ul>
+                        </div>
+
+                        <div class="legal-section" id="privacy-governance">
+                            <h2>14. Governing Law and Dispute Resolution</h2>
+                            <h3>14.1 Applicable Law</h3>
+                            <ul>
+                                <li>Governed by laws of Romania</li>
+                                <li>Compliance with GDPR for European users</li>
+                                <li>Adherence to CCPA for California residents</li>
+                                <li>Respect for local data protection regulations</li>
+                            </ul>
+                            
+                            <h3>14.2 Dispute Resolution</h3>
+                            <ul>
+                                <li>Primary resolution through direct communication</li>
+                                <li>Mediation before legal action</li>
+                                <li>Arbitration option for certain disputes</li>
+                            </ul>
+                        </div>
+
+                        <div class="highlight-box">
+                            <p><strong>BY USING SKYUNIVERSE BOT, YOU SIGNIFY YOUR ACCEPTANCE OF THIS PRIVACY POLICY. IF YOU DO NOT AGREE TO THIS POLICY, PLEASE DO NOT USE OUR BOT. YOUR CONTINUED USE OF THE BOT FOLLOWING THE POSTING OF CHANGES TO THIS POLICY WILL BE DEEMED YOUR ACCEPTANCE OF THOSE CHANGES.</strong></p>
+                            <p><strong>SkyUniverse Bot Development Team</strong><br>
+                            contactskycraft80@gmail.com<br>
+                            <strong>Effective:</strong> October 18, 2025 at 12:13 PM</p>
+                            <p><em>For questions about this Privacy Policy, please contact us through our official Discord server.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="toc-sidebar">
+                        <h3>Table of Contents</h3>
+                        <ul>
+                            <li><a href="#privacy-introduction">1. Introduction</a></li>
+                            <li><a href="#privacy-collection">2. Information Collection</a></li>
+                            <li><a href="#privacy-use">3. Information Use</a></li>
+                            <li><a href="#privacy-storage">4. Data Storage</a></li>
+                            <li><a href="#privacy-sharing">5. Data Sharing</a></li>
+                            <li><a href="#privacy-rights">6. User Rights</a></li>
+                            <li><a href="#privacy-admin">7. Admin Responsibilities</a></li>
+                            <li><a href="#privacy-children">8. Children's Privacy</a></li>
+                            <li><a href="#privacy-international">9. International Transfers</a></li>
+                            <li><a href="#privacy-cookies">10. Cookies & Tracking</a></li>
+                            <li><a href="#privacy-breach">11. Data Breach</a></li>
+                            <li><a href="#privacy-changes">12. Policy Changes</a></li>
+                            <li><a href="#privacy-contact">13. Contact Information</a></li>
+                            <li><a href="#privacy-governance">14. Governing Law</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">SU</div>
+                    <div class="logo-text">SkyUniverse</div>
+                </a>
+                <div class="footer-links">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('features')">Features</a>
+                    <a href="#" onclick="showPage('documentation')">Documentation</a>
+                    <a href="#" onclick="showPage('support')">Support</a>
+                    <a href="#" onclick="showPage('terms')">Terms of Service</a>
+                    <a href="#" onclick="showPage('privacy')">Privacy Policy</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 SkyUniverse Bot. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Trigger animations for feature cards
+            if (pageId === 'features' || pageId === 'home') {
+                setTimeout(animateFeatureCards, 300);
+            }
+        }
+        
+        // Animate feature cards on scroll
+        function animateFeatureCards() {
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            featureCards.forEach(card => {
+                card.classList.remove('visible');
+            });
+            
+            setTimeout(() => {
+                featureCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('visible');
+                    }, index * 200);
+                });
+            }, 100);
+        }
+        
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = Math.random() * 6 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 20}s`;
+                
+                // Random color
+                const colors = ['#5865F2', '#57F287', '#FEE75C', '#EB459E'];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.background = randomColor;
+                particle.style.boxShadow = `0 0 15px ${randomColor}`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Header scroll effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+        
+        // Scroll progress
+        function updateScrollProgress() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scrollProgress").style.width = scrolled + "%";
+        }
+        
+        // Initial setup
+        window.addEventListener('load', () => {
+            createParticles();
+            animateFeatureCards();
+            
+            // Add scroll animation for feature cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                observer.observe(card);
+            });
+
+            // Smooth scrolling for table of contents
+            document.querySelectorAll('.toc-sidebar a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 120,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Scroll events
+            window.addEventListener('scroll', () => {
+                handleHeaderScroll();
+                updateScrollProgress();
+            });
+        });
+    </script>
+</body>
+</html>
